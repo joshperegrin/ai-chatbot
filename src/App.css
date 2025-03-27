@@ -17,3 +17,88 @@
   flex-direction: row;
 }
 
+.footer {
+  position: fixed;
+  bottom: 0;
+  background-color: white;
+}
+
+.chatBox {
+  border: 1px solid #BBBBBB;
+  border-radius: 30px;
+  padding: .625em 1.25em;
+  margin: 15px 0;
+
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+}
+
+.button__submit {
+  all: unset; /* Removes all default styling */
+  display: inline-block; /* Makes sure the button behaves like a button */
+  font-size: 1rem; /* Adjust the font size */
+  cursor: pointer; /* Makes it clickable */
+  text-align: center; /* Centers the text */
+  user-select: none; /* Prevents text selection */
+  background: transparent; /* Removes background */
+  color: white; /* Inherits text color from parent */
+  border: 2px solid #FFFFFF; /* Removes border */
+  border-radius: 999px;
+  outline: none; /* Removes outline when focused */
+  background: #111111;
+  box-sizing: border-box;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+/* .button__submit:focus { */
+  /* background: #111111; */
+  /* outline: 2px solid #111111; /* Optional: Removes the focus outline */ */
+/* } */
+
+.button__submit:hover {
+  background: #222222;
+}
+
+.button__submit:active {
+  background: #404040;
+}
+
+
+textarea {
+  border: none;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  color: inherit;
+  resize: none;
+  box-sizing: border-box;
+  flex-grow: 2;
+}
+
+textarea::placeholder {
+  color: #BBBBBB;
+  font-style: normal;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+textarea::-webkit-scrollbar {
+  width: 4px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background-color: #DDDDDD;
+  border-radius: 40px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  border-radius: 40px;
+  background-color: #AAAAAA;
+}
