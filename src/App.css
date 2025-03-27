@@ -1,4 +1,18 @@
 
+ul {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+p {
+  margin-bottom: 8px;
+  margin-top: 8px;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
 .chatBody {
   width: 100%;
   min-width: min-content;
@@ -14,7 +28,8 @@
 .chatContainer__response {
   width: 100%;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  margin: 0px 0px 20px;
 }
 
 .footer {

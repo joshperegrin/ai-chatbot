@@ -2,6 +2,8 @@ import { useState } from 'react'
 import './App.css'
 import sendPromptAPI from './gemini.js'
 import ChatMessage from './ChatMessage.jsx'
+import { marked } from 'marked'
+
 
 function App() {
   // sendPrompt("what is the admission process in sti ortigas cainta for stem students")
@@ -23,8 +25,10 @@ function App() {
       { sender: "user", message: inputValue },
     ]);
 
-    const value = await sendPromptAPI(inputValue)
-    
+    const _value = await sendPromptAPI(inputValue)
+
+    const value = marked.parse(_value)
+
     setChatHistory((prevHistory) => [
       ...prevHistory,
       { sender: "model", message: value },
@@ -40,8 +44,7 @@ function App() {
             <ChatMessage> {chat.message} </ChatMessage>
           </div>
         :
-          <div key={index} className="chatContainer__response">
-            <ChatMessage> {chat.message} </ChatMessage>
+          <div dangerouslySetInnerHTML={{__html: chat.message}} key={index} className="chatContainer__response">
           </div>
         ))}
       </div>
