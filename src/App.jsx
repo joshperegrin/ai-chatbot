@@ -1,32 +1,54 @@
 import { useState } from 'react'
 import './App.css'
+import sendPromptAPI from './gemini.js'
 import ChatMessage from './ChatMessage.jsx'
 
 function App() {
+  // sendPrompt("what is the admission process in sti ortigas cainta for stem students")
+  const [inputValue, setInputValue] = useState("");
+  const [chatHistory, setChatHistory] = useState([]);
+
+  const handleChange = (event) => {
+      setInputValue(event.target.value); // Update state on change
+  };
+
+  const sendPrompt = async () => {
+    // check if there is input
+    if (!inputValue.trim()) {
+      alert("Textarea is empty");
+      return
+    }
+    setChatHistory((prevHistory) => [
+      ...prevHistory,
+      { sender: "user", message: inputValue },
+    ]);
+
+    const value = await sendPromptAPI(inputValue)
+    
+    setChatHistory((prevHistory) => [
+      ...prevHistory,
+      { sender: "model", message: value },
+    ]);
+  }
 
   return (
     <>
       <div className="chatBody">
-        <div className="chatContainer__message">
-          <ChatMessage> awoefiajiwoefj </ChatMessage>
-        </div>
-        <div className="chatContainer__message">
-          <ChatMessage> aoiwefj </ChatMessage>
-        </div>
-        <div className="chatContainer__message">
-          <ChatMessage> aoiwefj </ChatMessage>
-        </div>
-        <div className="chatContainer__message">
-          <ChatMessage> aoiwefj </ChatMessage>
-        </div>
-        <div className="chatContainer__response">
-          <ChatMessage> aoiwefj </ChatMessage>
-        </div>
+        {chatHistory.map((chat, index) => (
+          (chat.sender == "user")?
+          <div key={index} className="chatContainer__message">
+            <ChatMessage> {chat.message} </ChatMessage>
+          </div>
+        :
+          <div key={index} className="chatContainer__response">
+            <ChatMessage> {chat.message} </ChatMessage>
+          </div>
+        ))}
       </div>
       <div className="chatBody footer">
         <div className="chatBox">
-          <textarea autoFocus type="text" id="prompt" placeholder="Enter your prompt. . . " />
-          <button className="button__submit">
+          <textarea value={inputValue} onChange={handleChange} autoFocus type="text" id="prompt" placeholder="Enter your prompt. . . " />
+          <button className="button__submit" onClick={sendPrompt}>
             <svg viewBox="0 0 24 24" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="SVGRepo_iconCarrier">
                 <path d="M12 8L12 16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
