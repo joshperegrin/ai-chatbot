@@ -1,1 +1,19 @@
 
+.chatBody {
+  width: 100%;
+  min-width: min-content;
+  max-width: 800px;
+}
+
+.chatContainer__message {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.chatContainer__response {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
