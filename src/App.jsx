@@ -23,6 +23,7 @@ function App() {
 
   const sendPrompt = async () => {
     // check if there is input
+    event.target.blur()
     if (!inputValue.trim()) {
       alert("Textarea is empty");
       return
@@ -31,6 +32,7 @@ function App() {
       ...prevHistory,
       { sender: "user", message: inputValue },
     ]);
+    setInputValue("")
 
     setprompted(true)
     setloading(true)
