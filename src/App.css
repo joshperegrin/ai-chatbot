@@ -1,4 +1,13 @@
 
+
+
+.chatBodyContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
 ul {
   margin-top: 8px;
   margin-bottom: 8px;
@@ -17,6 +26,11 @@ li {
   width: 100%;
   min-width: min-content;
   max-width: 800px;
+  margin-top: 30px;
+}
+
+.hundredvh {
+  margin-bottom: 15vh;
 }
 
 .chatContainer__message {

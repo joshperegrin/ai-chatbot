@@ -2,13 +2,20 @@ import { useState } from 'react'
 import './App.css'
 import sendPromptAPI from './gemini.js'
 import ChatMessage from './ChatMessage.jsx'
+import LoadingDots from './loading.jsx'
 import { marked } from 'marked'
+import { css } from '@emotion/css'
+
+const loadingStyle = css({
+  alignSelf: 'center',
+})
 
 
 function App() {
-  // sendPrompt("what is the admission process in sti ortigas cainta for stem students")
   const [inputValue, setInputValue] = useState("");
   const [chatHistory, setChatHistory] = useState([]);
+  const [prompted, setprompted] = useState(false);
+  const [loading, setloading] = useState(false);
 
   const handleChange = (event) => {
       setInputValue(event.target.value); // Update state on change
@@ -25,6 +32,8 @@ function App() {
       { sender: "user", message: inputValue },
     ]);
 
+    setprompted(true)
+    setloading(true)
     const _value = await sendPromptAPI(inputValue)
 
     const value = marked.parse(_value)
@@ -33,11 +42,12 @@ function App() {
       ...prevHistory,
       { sender: "model", message: value },
     ]);
+    setloading(false)
   }
 
   return (
     <>
-      <div className="chatBody">
+      <div className={`chatBody ${prompted ? 'hundredvh' : ''}`}>
         {chatHistory.map((chat, index) => (
           (chat.sender == "user")?
           <div key={index} className="chatContainer__message">
@@ -47,10 +57,11 @@ function App() {
           <div dangerouslySetInnerHTML={{__html: chat.message}} key={index} className="chatContainer__response">
           </div>
         ))}
+      { loading && <LoadingDots/>}
       </div>
       <div className="chatBody footer">
         <div className="chatBox">
-          <textarea value={inputValue} onChange={handleChange} autoFocus type="text" id="prompt" placeholder="Enter your prompt. . . " />
+          <textarea value={inputValue} onChange={handleChange} autoFocus type="text" id="prompt" placeholder="Ask anything about STI Ortigas-Cainta. . . " />
           <button className="button__submit" onClick={sendPrompt}>
             <svg viewBox="0 0 24 24" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="SVGRepo_iconCarrier">
