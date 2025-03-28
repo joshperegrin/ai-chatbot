@@ -1,5 +1,19 @@
 
 
+.startPage {
+  position: absolute;
+  top: 30vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.startPage > span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-style: italic;
+}
 
 .chatBodyContainer {
   display: flex;

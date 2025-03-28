@@ -47,6 +47,12 @@ function App() {
 
   return (
     <>
+      { !prompted &&
+        <div className="startPage">
+          <img width="250px" src="src/assets/sti-logo.png" />
+          <span> STI Ortigas-Cainta AI Chatbot </span>
+        </div>
+      }
       <div className={`chatBody ${prompted ? 'hundredvh' : ''}`}>
         {chatHistory.map((chat, index) => (
           (chat.sender == "user")?
