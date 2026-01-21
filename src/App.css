@@ -9,10 +9,25 @@
   gap: 20px;
 }
 
-.startPage > span {
+.startPage > img {
+  border-radius: 5%;
+  box-shadow: 0px 3px 20px #DDDDDD; 
+}
+
+.startPage > div > span {
   font-size: 1.2rem;
   font-weight: 600;
   font-style: italic;
+}
+.startPage > div > p {
+  font-size: .8rem;
+  margin-top: 4px;
+}
+
+.startPage > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .chatBodyContainer {
@@ -111,7 +126,20 @@ li {
 }
 
 .button__submit:active {
+  animation: press .4s ease-out;
   background: #404040;
+}
+
+@keyframes press {
+  0%{
+    background: #FFF200; 
+  }
+  20%{
+    background: #FFF200; 
+  }
+  100%{
+    background: #111111;
+  }
 }
 
 

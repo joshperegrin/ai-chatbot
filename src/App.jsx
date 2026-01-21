@@ -51,8 +51,11 @@ function App() {
     <>
       { !prompted &&
         <div className="startPage">
-          <img width="250px" src="src/assets/sti-logo.png" />
+          <img width="250px" src="assets/sti-logo.png" />
+          <div>
           <span> STI Ortigas-Cainta AI Chatbot </span>
+          <p> ©2025 STI Education Services Group, Inc. All rights reserved </p>
+          </div>
         </div>
       }
       <div className={`chatBody ${prompted ? 'hundredvh' : ''}`}>
